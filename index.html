@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Molécula Nerd - La química no muerde</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- MODAL DE LOGIN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</h2>
+                <span class="close-modal" onclick="cerrarLogin()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="loginEmail" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Contraseña</label>
+                        <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+                        <div class="password-toggle" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+                    <button type="button" class="btn-social btn-google">
+                        <i class="fab fa-google"></i> Continuar con Google
+                    </button>
+                    <p class="register-link">
+                        ¿No tienes cuenta? <a href="#" onclick="mostrarRegister()">Regístrate aquí</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE REGISTRO -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Crear Cuenta</h2>
+                <span class="close-modal" onclick="cerrarRegister()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName"><i class="fas fa-user"></i> Nombre Completo</label>
+                        <input type="text" id="registerName" placeholder="Tu nombre completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="registerEmail" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword"><i class="fas fa-lock"></i> Contraseña</label>
+                        <input type="password" id="registerPassword" placeholder="Mínimo 8 caracteres" required>
+                        <div class="password-toggle" onclick="togglePassword('registerPassword')">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirmar Contraseña</label>
+                        <input type="password" id="confirmPassword" placeholder="Repite tu contraseña" required>
+                        <div class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="terms">
+                            <input type="checkbox" required>
+                            Acepto los <a href="#">términos y condiciones</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-register">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </button>
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+                    <button type="button" class="btn-social btn-google">
+                        <i class="fab fa-google"></i> Registrarse con Google
+                    </button>
+                    <p class="login-link">
+                        ¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin()">Inicia sesión aquí</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE INICIO (HOME) -->
+    <div id="homePage" class="page active">
+        <!-- ENCABEZADO PRINCIPAL -->
+        <header class="header-home">
+            <div class="container">
+                <div class="header-top">
+                    <div class="brand">
+                        <div class="logo">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="brand-text">
+                            <h1 class="brand-title">La Molécula Nerd</h1>
+                            <p class="brand-slogan">La química no muerde</p>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn-login-header" onclick="mostrarLogin()">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn-register-header" onclick="mostrarRegister()">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                        <div class="user-profile" id="userProfile" style="display: none;">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span id="userName">Usuario</span>
+                            </div>
+                            <div class="user-menu">
+                                <a href="#"><i class="fas fa-user"></i> Mi Perfil</a>
+                                <a href="#"><i class="fas fa-chart-line"></i> Mi Progreso</a>
+                                <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-section">
+                    <h2 class="hero-title">
+                        <span class="hero-highlight">Aprende Química</span> de Forma Interactiva
+                    </h2>
+                    <p class="hero-subtitle">Domina los conceptos químicos con nuestras herramientas educativas</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <i class="fas fa-atom"></i>
+                            <div class="stat-content">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">Herramientas</span>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="stat-content">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Interactivo</span>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-content">
+                                <span class="stat-number">Gratis</span>
+                                <span class="stat-label">Para todos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENÚ DE NAVEGACIÓN PRINCIPAL -->
+        <nav class="main-navigation">
+            <div class="container">
+                <ul>
+                    <li><a href="#homePage" class="nav-main-link active" onclick="navegarA('homePage')"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#oxidosPage" class="nav-main-link" onclick="navegarA('oxidosPage')"><i class="fas fa-fire"></i> Óxidos Básicos</a></li>
+                    <li><a href="#anhidridosPage" class="nav-main-link" onclick="navegarA('anhidridosPage')"><i class="fas fa-wind"></i> Anhídridos</a></li>
+                    <li><a href="#tablaPage" class="nav-main-link" onclick="navegarA('tablaPage')"><i class="fas fa-table"></i> Tabla Periódica</a></li>
+                    <li><a href="#calculadoraPage" class="nav-main-link" onclick="navegarA('calculadoraPage')"><i class="fas fa-calculator"></i> Calculadora</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- SECCIÓN DE HERRAMIENTAS -->
+        <div class="container main-container">
+            <section class="seccion-herramientas">
+                <h2 class="titulo-seccion"><i class="fas fa-tools"></i> Nuestras Herramientas de Aprendizaje</h2>
+                <p class="descripcion-seccion">Selecciona una de nuestras herramientas interactivas para comenzar tu aprendizaje</p>
+                
+                <div class="grid-herramientas">
+                    <!-- ÓXIDOS BÁSICOS -->
+                    <div class="herramienta-card" onclick="navegarA('oxidosPage')">
+                        <div class="herramienta-icono" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="herramienta-contenido">
+                            <h3>Óxidos Básicos</h3>
+                            <p>Aprende la nomenclatura tradicional de óxidos formados por metal + oxígeno</p>
+                            <div class="herramienta-badge">
+                                <span class="badge"><i class="fas fa-check-circle"></i> Disponible</span>
+                            </div>
+                        </div>
+                        <div class="herramienta-overlay">
+                            <span>Explorar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- ANHÍDRIDOS -->
+                    <div class="herramienta-card" onclick="navegarA('anhidridosPage')">
+                        <div class="herramienta-icono" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="herramienta-contenido">
+                            <h3>Anhídridos</h3>
+                            <p>Domina los óxidos no metálicos y su nomenclatura química</p>
+                            <div class="herramienta-badge">
+                                <span class="badge"><i class="fas fa-check-circle"></i> Disponible</span>
+                            </div>
+                        </div>
+                        <div class="herramienta-overlay">
+                            <span>Explorar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- TABLA PERIÓDICA -->
+                    <div class="herramienta-card" onclick="navegarA('tablaPage')">
+                        <div class="herramienta-icono" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <div class="herramienta-contenido">
+                            <h3>Tabla Periódica</h3>
+                            <p>Explora la tabla periódica interactiva con información detallada de cada elemento</p>
+                            <div class="herramienta-badge">
+                                <span class="badge badge-proximo"><i class="fas fa-clock"></i> Próximamente</span>
+                            </div>
+                        </div>
+                        <div class="herramienta-overlay">
+                            <span>Explorar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- CALCULADORA -->
+                    <div class="herramienta-card" onclick="navegarA('calculadoraPage')">
+                        <div class="herramienta-icono" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="herramienta-contenido">
+                            <h3>Calculadora de Masa Molecular</h3>
+                            <p>Calcula la masa molecular de cualquier compuesto químico fácilmente</p>
+                            <div class="herramienta-badge">
+                                <span class="badge"><i class="fas fa-check-circle"></i> Disponible</span>
+                            </div>
+                        </div>
+                        <div class="herramienta-overlay">
+                            <span>Explorar <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN ADICIONAL -->
+                <div class="informacion-adicional">
+                    <div class="info-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>¿Cómo empezar?</h3>
+                        <p>1. Selecciona una herramienta</p>
+                        <p>2. Explora los conceptos básicos</p>
+                        <p>3. Practica con ejercicios interactivos</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Para estudiantes</h3>
+                        <p>Perfecto para estudiantes de secundaria y primeros años de universidad</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Sigue tu progreso</h3>
+                        <p>Regístrate para guardar tu progreso y estadísticas de aprendizaje</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE ÓXIDOS BÁSICOS (MANTENIDO IGUAL) -->
+    <div id="oxidosPage" class="page">
+        <!-- ENCABEZADO PRINCIPAL CON BOTONES DE LOGIN/REGISTER -->
+        <header class="header-principal">
+            <div class="container">
+                <div class="header-top">
+                    <button class="btn-volver" onclick="navegarA('homePage')">
+                        <i class="fas fa-arrow-left"></i> Volver al Inicio
+                    </button>
+                    <div class="user-actions">
+                        <button class="btn-login-header" onclick="mostrarLogin()">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn-register-header" onclick="mostrarRegister()">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                        <div class="user-profile" id="userProfileOxidos" style="display: none;">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span id="userNameOxidos">Usuario</span>
+                            </div>
+                            <div class="user-menu">
+                                <a href="#"><i class="fas fa-user"></i> Mi Perfil</a>
+                                <a href="#"><i class="fas fa-chart-line"></i> Mi Progreso</a>
+                                <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="titulo-principal">
+                    <i class="fas fa-flask"></i> APRENDE ÓXIDOS BÁSICOS
+                </h1>
+                <p class="subtitulo">Guía interactiva para aprender nomenclatura tradicional de química inorgánica</p>
+                <div class="indicador">
+                    <span class="nivel">Nivel: Intermedio</span>
+                    <span class="tiempo">⏱️ Tiempo estimado: 30 min</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENÚ DE NAVEGACIÓN INTERNA -->
+        <nav class="menu-navegacion">
+            <div class="container">
+                <ul>
+                    <li><a href="#introduccion" class="nav-link active" onclick="irASeccion('introduccion')"><i class="fas fa-home"></i> Introducción</a></li>
+                    <li><a href="#conceptos" class="nav-link" onclick="irASeccion('conceptos')"><i class="fas fa-book"></i> Conceptos</a></li>
+                    <li><a href="#reglas" class="nav-link" onclick="irASeccion('reglas')"><i class="fas fa-ruler"></i> Reglas</a></li>
+                    <li><a href="#practica" class="nav-link" onclick="irASeccion('practica')"><i class="fas fa-pencil-alt"></i> Práctica</a></li>
+                    <li><a href="#generador" class="nav-link" onclick="irASeccion('generador')"><i class="fas fa-calculator"></i> Generador</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container main-container">
+            <!-- SECCIÓN 1: INTRODUCCIÓN -->
+            <section id="introduccion" class="seccion-intro">
+                <div class="tarjeta info-card">
+                    <div class="icono-tarjeta">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h2><i class="fas fa-atom"></i> ¿Qué son los Óxidos Básicos?</h2>
+                    <div class="contenido-intro">
+                        <div class="definicion">
+                            <h3><i class="fas fa-lightbulb"></i> Definición</h3>
+                            <p>Los <span class="termino-importante">óxidos básicos</span> son <strong>compuestos binarios</strong> formados por la combinación de un <span class="resaltar">metal</span> con <span class="resaltar">oxígeno</span>. Se llaman "básicos" porque al reaccionar con agua forman hidróxidos (bases).</p>
+                        </div>
+                        
+                        <div class="formula-general">
+                            <h3><i class="fas fa-calculator"></i> Fórmula General</h3>
+                            <div class="formula-box">
+                                <span class="formula">Me<sub>x</sub>O<sub>y</sub></span>
+                                <p>Donde <strong>Me</strong> = Metal y <strong>O</strong> = Oxígeno</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ejemplo-rapido">
+                            <h3><i class="fas fa-bolt"></i> Ejemplo Rápido</h3>
+                            <div class="ejemplo-item">
+                                <div class="formula-ejemplo">CaO</div>
+                                <div class="nombre-ejemplo">Óxido de calcio</div>
+                            </div>
+                            <p class="nota">El calcio (Ca) tiene estado de oxidación +2 y el oxígeno -2</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- INFOGRAFÍA INTERACTIVA -->
+                <div class="tarjeta infografia">
+                    <h3><i class="fas fa-chart-bar"></i> Composición de un Óxido Básico</h3>
+                    <div class="diagrama">
+                        <div class="elemento metal">
+                            <div class="simbolo">Fe</div>
+                            <div class="nombre">Hierro</div>
+                            <div class="valencia">+2 o +3</div>
+                        </div>
+                        <div class="signo-mas">+</div>
+                        <div class="elemento oxigeno">
+                            <div class="simbolo">O</div>
+                            <div class="nombre">Oxígeno</div>
+                            <div class="valencia">-2</div>
+                        </div>
+                        <div class="signo-igual">→</div>
+                        <div class="compuesto oxido">
+                            <div class="formula-compuesto">FeO</div>
+                            <div class="nombre-compuesto">Óxido ferroso</div>
+                        </div>
+                    </div>
+                    <p class="leyenda">Metal + Oxígeno → Óxido básico</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: CONCEPTOS BÁSICOS -->
+            <section id="conceptos" class="seccion-conceptos">
+                <h2 class="titulo-seccion"><i class="fas fa-graduation-cap"></i> Conceptos que Debes Conocer</h2>
+                
+                <div class="grid-conceptos">
+                    <!-- ESTADOS DE OXIDACIÓN -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-exchange-alt"></i> Estados de Oxidación</h3>
+                        <div class="contenido-concepto">
+                            <p>Es la <strong>carga eléctrica</strong> que tendría un átomo si todos sus enlaces fueran iónicos.</p>
+                            <div class="tabla-valencias">
+                                <div class="fila-header">
+                                    <div class="col">Metal</div>
+                                    <div class="col">Estados comunes</div>
+                                    <div class="col">Ejemplo</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Hierro (Fe)</strong></div>
+                                    <div class="col">+2, +3</div>
+                                    <div class="col">FeO, Fe₂O₃</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Cobre (Cu)</strong></div>
+                                    <div class="col">+1, +2</div>
+                                    <div class="col">Cu₂O, CuO</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Estaño (Sn)</strong></div>
+                                    <div class="col">+2, +4</div>
+                                    <div class="col">SnO, SnO₂</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NOMENCLATURA TRADICIONAL -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-tags"></i> Nomenclatura Tradicional</h3>
+                        <div class="contenido-concepto">
+                            <p>Sistema que usa sufijos para indicar el estado de oxidación del metal.</p>
+                            <div class="reglas-sufijos">
+                                <div class="regla-item">
+                                    <span class="sufijo">-oso</span>
+                                    <span class="significado">Estado de oxidación menor</span>
+                                </div>
+                                <div class="regla-item">
+                                    <span class="sufijo">-ico</span>
+                                    <span class="significado">Estado de oxidación mayor</span>
+                                </div>
+                                <div class="ejemplo-regla">
+                                    <div class="ejemplo">
+                                        <span class="formula-ej">FeO</span>
+                                        <span class="nombre-ej">Óxido ferroso (Fe²⁺)</span>
+                                    </div>
+                                    <div class="ejemplo">
+                                        <span class="formula-ej">Fe₂O₃</span>
+                                        <span class="nombre-ej">Óxido férrico (Fe³⁺)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- METALES CON UN SOLO ESTADO -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-star"></i> Casos Especiales</h3>
+                        <div class="contenido-concepto">
+                            <p>Algunos metales tienen <strong>un solo estado</strong> de oxidación.</p>
+                            <div class="lista-metales">
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">Al</span>
+                                    <span class="nombre-metal">Aluminio</span>
+                                    <span class="valencia-metal">+3</span>
+                                </div>
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">Zn</span>
+                                    <span class="nombre-metal">Zinc</span>
+                                    <span class="valencia-metal">+2</span>
+                                </div>
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">Ag</span>
+                                    <span class="nombre-metal">Plata</span>
+                                    <span class="valencia-metal">+1</span>
+                                </div>
+                            </div>
+                            <p class="nota-importante">⚠️ Estos metales se nombran simplemente como "óxido de [nombre del metal]"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: REGLAS DE NOMENCLATURA -->
+            <section id="reglas" class="seccion-reglas">
+                <h2 class="titulo-seccion"><i class="fas fa-book-open"></i> Reglas de Nomenclatura Paso a Paso</h2>
+                
+                <div class="pasos-nomenclatura">
+                    <!-- PASO 1 -->
+                    <div class="paso">
+                        <div class="numero-paso">1</div>
+                        <div class="contenido-paso">
+                            <h4>Identifica el metal y su estado de oxidación</h4>
+                            <p>Determina qué metal está presente y cuál es su estado de oxidación en el compuesto.</p>
+                            <div class="ejemplo-paso">
+                                <span class="ejemplo-texto">Para FeO: Hierro (Fe) con estado +2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2 -->
+                    <div class="paso">
+                        <div class="numero-paso">2</div>
+                        <div class="contenido-paso">
+                            <h4>Aplica los sufijos correspondientes</h4>
+                            <ul class="lista-sufijos">
+                                <li><strong>Estado menor:</strong> usa el sufijo <span class="sufijo-ej">-oso</span></li>
+                                <li><strong>Estado mayor:</strong> usa el sufijo <span class="sufijo-ej">-ico</span></li>
+                            </ul>
+                            <div class="ejemplo-paso">
+                                <span class="ejemplo-texto">Fe²⁺ (menor) → ferroso<br>Fe³⁺ (mayor) → férrico</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3 -->
+                    <div class="paso">
+                        <div class="numero-paso">3</div>
+                        <div class="contenido-paso">
+                            <h4>Construye el nombre completo</h4>
+                            <p>Combina "Óxido" + nombre del metal con sufijo.</p>
+                            <div class="ejemplo-paso destacado">
+                                <span class="ejemplo-texto">FeO = Óxido ferroso<br>Fe₂O₃ = Óxido férrico</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA DE EJEMPLOS COMPLETOS -->
+                <div class="tarjeta tabla-ejemplos">
+                    <h3><i class="fas fa-table"></i> Ejemplos de Óxidos Básicos Comunes</h3>
+                    <div class="tabla-contenido">
+                        <table class="tabla-óxidos">
+                            <thead>
+                                <tr>
+                                    <th>Fórmula</th>
+                                    <th>Metal</th>
+                                    <th>Estado</th>
+                                    <th>Nombre Tradicional</th>
+                                    <th>Explicación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="formula-td">Cu₂O</td>
+                                    <td>Cobre (Cu)</td>
+                                    <td>+1</td>
+                                    <td class="nombre-td">Óxido cuproso</td>
+                                    <td>Estado menor (+1) usa sufijo -oso</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">CuO</td>
+                                    <td>Cobre (Cu)</td>
+                                    <td>+2</td>
+                                    <td class="nombre-td">Óxido cúprico</td>
+                                    <td>Estado mayor (+2) usa sufijo -ico</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">SnO</td>
+                                    <td>Estaño (Sn)</td>
+                                    <td>+2</td>
+                                    <td class="nombre-td">Óxido estannoso</td>
+                                    <td>Estado menor (+2) usa sufijo -oso</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">SnO₂</td>
+                                    <td>Estaño (Sn)</td>
+                                    <td>+4</td>
+                                    <td class="nombre-td">Óxido estánnico</td>
+                                    <td>Estado mayor (+4) usa sufijo -ico</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">Al₂O₃</td>
+                                    <td>Aluminio (Al)</td>
+                                    <td>+3</td>
+                                    <td class="nombre-td">Óxido de aluminio</td>
+                                    <td>Un solo estado → sin sufijo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: PRÁCTICA INTERACTIVA -->
+            <section id="practica" class="seccion-practica">
+                <h2 class="titulo-seccion"><i class="fas fa-gamepad"></i> Práctica Interactiva</h2>
+                
+                <!-- PANEL DE CONTROL -->
+                <div class="panel-control">
+                    <div class="estadisticas">
+                        <div class="estadistica">
+                            <span class="valor" id="puntuacion">0</span>
+                            <span class="etiqueta">Puntuación</span>
+                        </div>
+                        <div class="estadistica">
+                            <span class="valor" id="correctas">0</span>
+                            <span class="etiqueta">Correctas</span>
+                        </div>
+                        <div class="estadistica">
+                            <span class="valor" id="intentos">0</span>
+                            <span class="etiqueta">Intentos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controles-practica">
+                        <button class="btn-control" onclick="reiniciarPractica()">
+                            <i class="fas fa-redo"></i> Reiniciar
+                        </button>
+                        <button class="btn-control" onclick="mostrarAyuda()">
+                            <i class="fas fa-question-circle"></i> Ayuda
+                        </button>
+                        <button class="btn-control" onclick="verRespuestas()">
+                            <i class="fas fa-eye"></i> Ver Respuestas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PREGUNTAS INTERACTIVAS -->
+                <div class="preguntas-container">
+                    <!-- PREGUNTA 1 -->
+                    <div class="pregunta-card" id="pregunta1">
+                        <div class="encabezado-pregunta">
+                            <span class="numero-pregunta">Pregunta 1</span>
+                            <span class="dificultad">Fácil</span>
+                        </div>
+                        <h3 class="texto-pregunta">¿Cuál es el nombre tradicional del compuesto FeO?</h3>
+                        
+                        <div class="opciones-pregunta">
+                            <div class="opcion" data-correcta="true" onclick="seleccionarOpcion(this, 'pregunta1')">
+                                <span class="letra-opcion">A</span>
+                                <span class="texto-opcion">Óxido ferroso</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta1')">
+                                <span class="letra-opcion">B</span>
+                                <span class="texto-opcion">Óxido férrico</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta1')">
+                                <span class="letra-opcion">C</span>
+                                <span class="texto-opcion">Óxido de hierro</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta1')">
+                                <span class="letra-opcion">D</span>
+                                <span class="texto-opcion">Peróxido de hierro</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-pregunta" id="feedback-pregunta1">
+                            <!-- El feedback se llenará con JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- PREGUNTA 2 -->
+                    <div class="pregunta-card" id="pregunta2">
+                        <div class="encabezado-pregunta">
+                            <span class="numero-pregunta">Pregunta 2</span>
+                            <span class="dificultad">Intermedia</span>
+                        </div>
+                        <h3 class="texto-pregunta">El compuesto Al₂O₃ se llama:</h3>
+                        
+                        <div class="opciones-pregunta">
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta2')">
+                                <span class="letra-opcion">A</span>
+                                <span class="texto-opcion">Óxido alumínico</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta2')">
+                                <span class="letra-opcion">B</span>
+                                <span class="texto-opcion">Óxido aluminoso</span>
+                            </div>
+                            <div class="opcion" data-correcta="true" onclick="seleccionarOpcion(this, 'pregunta2')">
+                                <span class="letra-opcion">C</span>
+                                <span class="texto-opcion">Óxido de aluminio</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta2')">
+                                <span class="letra-opcion">D</span>
+                                <span class="texto-opcion">Trióxido de dialuminio</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-pregunta" id="feedback-pregunta2">
+                            <!-- El feedback se llenará con JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- PREGUNTA 3 -->
+                    <div class="pregunta-card" id="pregunta3">
+                        <div class="encabezado-pregunta">
+                            <span class="numero-pregunta">Pregunta 3</span>
+                            <span class="dificultad">Difícil</span>
+                        </div>
+                        <h3 class="texto-pregunta">Si el plomo (Pb) forma un óxido donde tiene estado de oxidación +4, ¿cómo se llama?</h3>
+                        
+                        <div class="opciones-pregunta">
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta3')">
+                                <span class="letra-opcion">A</span>
+                                <span class="texto-opcion">Óxido plumboso</span>
+                            </div>
+                            <div class="opcion" data-correcta="true" onclick="seleccionarOpcion(this, 'pregunta3')">
+                                <span class="letra-opcion">B</span>
+                                <span class="texto-opcion">Óxido plúmbico</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta3')">
+                                <span class="letra-opcion">C</span>
+                                <span class="texto-opcion">Óxido de plomo (IV)</span>
+                            </div>
+                            <div class="opcion" data-correcta="false" onclick="seleccionarOpcion(this, 'pregunta3')">
+                                <span class="letra-opcion">D</span>
+                                <span class="texto-opcion">Tetróxido de plomo</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-pregunta" id="feedback-pregunta3">
+                            <!-- El feedback se llenará con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENSAJE FINAL -->
+                <div class="mensaje-final" id="mensaje-final">
+                    <div class="contenido-mensaje">
+                        <i class="fas fa-trophy"></i>
+                        <h3>¡Has completado la práctica!</h3>
+                        <p id="texto-mensaje">Sigue practicando para mejorar tus habilidades.</p>
+                        <button class="btn-reintentar" onclick="reiniciarPractica()">Intentar de nuevo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5: GENERADOR DE ÓXIDOS -->
+            <section id="generador" class="seccion-generador">
+                <h2 class="titulo-seccion"><i class="fas fa-magic"></i> Generador de Óxidos Básicos</h2>
+                <p class="descripcion-generador">Selecciona un metal y su estado de oxidación para generar automáticamente la fórmula y nombre del óxido correspondiente.</p>
+                
+                <div class="panel-generador">
+                    <div class="configuracion">
+                        <div class="grupo-seleccion">
+                            <label for="select-metal">
+                                <i class="fas fa-atom"></i> Selecciona un metal:
+                            </label>
+                            <select id="select-metal" class="select-custom">
+                                <option value="Fe">Hierro (Fe)</option>
+                                <option value="Cu">Cobre (Cu)</option>
+                                <option value="Pb">Plomo (Pb)</option>
+                                <option value="Sn">Estaño (Sn)</option>
+                                <option value="Hg">Mercurio (Hg)</option>
+                                <option value="Ag">Plata (Ag)</option>
+                                <option value="Au">Oro (Au)</option>
+                                <option value="Al">Aluminio (Al)</option>
+                                <option value="Zn">Zinc (Zn)</option>
+                                <option value="Mg">Magnesio (Mg)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grupo-seleccion">
+                            <label for="select-valencia">
+                                <i class="fas fa-bolt"></i> Estado de oxidación:
+                            </label>
+                            <select id="select-valencia" class="select-custom">
+                                <option value="1">+1</option>
+                                <option value="2">+2</option>
+                                <option value="3">+3</option>
+                                <option value="4">+4</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-generar" onclick="generarOxido()">
+                            <i class="fas fa-cogs"></i> Generar Óxido
+                        </button>
+                        
+                        <button class="btn-ejemplo" onclick="cargarEjemplo()">
+                            <i class="fas fa-random"></i> Ejemplo Aleatorio
+                        </button>
+                    </div>
+                    
+                    <div class="resultado-generador" id="resultado-generador">
+                        <div class="encabezado-resultado">
+                            <h3><i class="fas fa-vial"></i> Resultado del Generador</h3>
+                            <button class="btn-copiar" onclick="copiarResultado()">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        
+                        <div class="contenido-resultado">
+                            <div class="info-elemento">
+                                <div class="simbolo-elemento" id="simbolo-elemento">Fe</div>
+                                <div class="datos-elemento">
+                                    <p><strong>Metal seleccionado:</strong> <span id="nombre-elemento">Hierro</span></p>
+                                    <p><strong>Estado de oxidación:</strong> <span id="valencia-elemento">+2</span></p>
+                                    <p><strong>Símbolo químico:</strong> <span id="simbolo-quimico">Fe</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="resultados-oxido">
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-calculator"></i> Fórmula Química</h4>
+                                    <div class="valor-resultado" id="formula-oxido">FeO</div>
+                                </div>
+                                
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-tag"></i> Nomenclatura Tradicional</h4>
+                                    <div class="valor-resultado" id="nombre-oxido">Óxido ferroso</div>
+                                </div>
+                                
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-info-circle"></i> Explicación</h4>
+                                    <div class="explicacion-resultado" id="explicacion-oxido">
+                                        El hierro con estado +2 usa el sufijo -oso.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HISTORIAL -->
+                <div class="historial-generados">
+                    <h3><i class="fas fa-history"></i> Historial de Óxidos Generados</h3>
+                    <div class="lista-historial" id="lista-historial">
+                        <!-- Los óxidos generados aparecerán aquí -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: RESUMEN Y RECURSOS -->
+            <section class="seccion-resumen">
+                <div class="tarjeta resumen-card">
+                    <h2><i class="fas fa-star"></i> Puntos Clave para Recordar</h2>
+                    <div class="lista-claves">
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Los óxidos básicos son Metal + Oxígeno</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>El oxígeno siempre tiene valencia -2</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Sufijo <strong>-oso</strong> para estado menor</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Sufijo <strong>-ico</strong> para estado mayor</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Metales con un solo estado no usan sufijos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tarjeta recursos-card">
+                    <h2><i class="fas fa-download"></i> Recursos Adicionales</h2>
+                    <div class="lista-recursos">
+                        <a href="#" class="recurso-link" onclick="descargarPDF()">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Guía en PDF</span>
+                        </a>
+                        <a href="#" class="recurso-link" onclick="imprimirPagina()">
+                            <i class="fas fa-print"></i>
+                            <span>Imprimir lección</span>
+                        </a>
+                        <button class="recurso-link" onclick="mostrarMasEjemplos()">
+                            <i class="fas fa-list"></i>
+                            <span>Más ejemplos</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE ANHÍDRIDOS (COMPLETA Y MEJORADA) -->
+    <div id="anhidridosPage" class="page">
+        <!-- ENCABEZADO PRINCIPAL CON BOTONES DE LOGIN/REGISTER -->
+        <header class="header-principal">
+            <div class="container">
+                <div class="header-top">
+                    <button class="btn-volver" onclick="navegarA('homePage')">
+                        <i class="fas fa-arrow-left"></i> Volver al Inicio
+                    </button>
+                    <div class="user-actions">
+                        <button class="btn-login-header" onclick="mostrarLogin()">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn-register-header" onclick="mostrarRegister()">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                        <div class="user-profile" id="userProfileAnhidridos" style="display: none;">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span id="userNameAnhidridos">Usuario</span>
+                            </div>
+                            <div class="user-menu">
+                                <a href="#"><i class="fas fa-user"></i> Mi Perfil</a>
+                                <a href="#"><i class="fas fa-chart-line"></i> Mi Progreso</a>
+                                <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="titulo-principal">
+                    <i class="fas fa-wind"></i> APRENDE ANHÍDRIDOS
+                </h1>
+                <p class="subtitulo">Guía interactiva para aprender óxidos no metálicos y su nomenclatura</p>
+                <div class="indicador">
+                    <span class="nivel">Nivel: Intermedio</span>
+                    <span class="tiempo">⏱️ Tiempo estimado: 35 min</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENÚ DE NAVEGACIÓN INTERNA -->
+        <nav class="menu-navegacion">
+            <div class="container">
+                <ul>
+                    <li><a href="#intro-anhidridos" class="nav-link active" onclick="irASeccion('intro-anhidridos')"><i class="fas fa-home"></i> Introducción</a></li>
+                    <li><a href="#conceptos-anhidridos" class="nav-link" onclick="irASeccion('conceptos-anhidridos')"><i class="fas fa-book"></i> Conceptos</a></li>
+                    <li><a href="#reglas-anhidridos" class="nav-link" onclick="irASeccion('reglas-anhidridos')"><i class="fas fa-ruler"></i> Reglas</a></li>
+                    <li><a href="#juegos-anhidridos" class="nav-link" onclick="irASeccion('juegos-anhidridos')"><i class="fas fa-gamepad"></i> Juegos</a></li>
+                    <li><a href="#generador-anhidridos" class="nav-link" onclick="irASeccion('generador-anhidridos')"><i class="fas fa-calculator"></i> Generador</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container main-container">
+            <!-- SECCIÓN 1: INTRODUCCIÓN -->
+            <section id="intro-anhidridos" class="seccion-intro">
+                <div class="tarjeta info-card">
+                    <div class="icono-tarjeta">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h2><i class="fas fa-atom"></i> ¿Qué son los Anhídridos?</h2>
+                    <div class="contenido-intro">
+                        <div class="definicion">
+                            <h3><i class="fas fa-lightbulb"></i> Definición</h3>
+                            <p>Los <span class="termino-importante">anhídridos</span> son <strong>compuestos binarios</strong> formados por la combinación de un <span class="resaltar">no metal</span> con <span class="resaltar">oxígeno</span>. También se conocen como óxidos no metálicos o óxidos ácidos, porque al reaccionar con agua forman ácidos oxácidos.</p>
+                        </div>
+                        
+                        <div class="formula-general">
+                            <h3><i class="fas fa-calculator"></i> Fórmula General</h3>
+                            <div class="formula-box">
+                                <span class="formula">NMe<sub>x</sub>O<sub>y</sub></span>
+                                <p>Donde <strong>NMe</strong> = No Metal y <strong>O</strong> = Oxígeno</p>
+                            </div>
+                        </div>
+                        
+                        <div class="ejemplo-rapido">
+                            <h3><i class="fas fa-bolt"></i> Ejemplo Rápido</h3>
+                            <div class="ejemplo-item">
+                                <div class="formula-ejemplo">CO₂</div>
+                                <div class="nombre-ejemplo">Anhídrido carbónico</div>
+                            </div>
+                            <p class="nota">El carbono (C) tiene estado de oxidación +4 y el oxígeno -2</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- INFOGRAFÍA INTERACTIVA -->
+                <div class="tarjeta infografia">
+                    <h3><i class="fas fa-chart-bar"></i> Composición de un Anhídrido</h3>
+                    <div class="diagrama">
+                        <div class="elemento no-metal">
+                            <div class="simbolo">S</div>
+                            <div class="nombre">Azufre</div>
+                            <div class="valencia">+4 o +6</div>
+                        </div>
+                        <div class="signo-mas">+</div>
+                        <div class="elemento oxigeno">
+                            <div class="simbolo">O</div>
+                            <div class="nombre">Oxígeno</div>
+                            <div class="valencia">-2</div>
+                        </div>
+                        <div class="signo-igual">→</div>
+                        <div class="compuesto anhidrido">
+                            <div class="formula-compuesto">SO₂</div>
+                            <div class="nombre-compuesto">Anhídrido sulfuroso</div>
+                        </div>
+                    </div>
+                    <p class="leyenda">No Metal + Oxígeno → Anhídrido</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: CONCEPTOS BÁSICOS -->
+            <section id="conceptos-anhidridos" class="seccion-conceptos">
+                <h2 class="titulo-seccion"><i class="fas fa-graduation-cap"></i> Conceptos que Debes Conocer</h2>
+                
+                <div class="grid-conceptos">
+                    <!-- ESTADOS DE OXIDACIÓN DE NO METALES -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-exchange-alt"></i> Estados de Oxidación</h3>
+                        <div class="contenido-concepto">
+                            <p>Los no metales pueden tener múltiples estados de oxidación al combinarse con oxígeno.</p>
+                            <div class="tabla-valencias">
+                                <div class="fila-header">
+                                    <div class="col">No Metal</div>
+                                    <div class="col">Estados comunes</div>
+                                    <div class="col">Ejemplo</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Azufre (S)</strong></div>
+                                    <div class="col">+4, +6</div>
+                                    <div class="col">SO₂, SO₃</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Nitrógeno (N)</strong></div>
+                                    <div class="col">+1, +3, +5</div>
+                                    <div class="col">N₂O, N₂O₃, N₂O₅</div>
+                                </div>
+                                <div class="fila">
+                                    <div class="col"><strong>Cloro (Cl)</strong></div>
+                                    <div class="col">+1, +3, +5, +7</div>
+                                    <div class="col">Cl₂O, Cl₂O₃, Cl₂O₅, Cl₂O₇</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NOMENCLATURA TRADICIONAL -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-tags"></i> Nomenclatura Tradicional</h3>
+                        <div class="contenido-concepto">
+                            <p>Usa prefijos y sufijos para indicar el estado de oxidación del no metal.</p>
+                            <div class="reglas-sufijos">
+                                <div class="regla-item">
+                                    <span class="sufijo">hipo-...-oso</span>
+                                    <span class="significado">Estado de oxidación menor</span>
+                                </div>
+                                <div class="regla-item">
+                                    <span class="sufijo">-oso</span>
+                                    <span class="significado">Estado siguiente</span>
+                                </div>
+                                <div class="regla-item">
+                                    <span class="sufijo">-ico</span>
+                                    <span class="significado">Estado siguiente</span>
+                                </div>
+                                <div class="regla-item">
+                                    <span class="sufijo">per-...-ico</span>
+                                    <span class="significado">Estado mayor</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ANHÍDRIDOS COMUNES -->
+                    <div class="tarjeta concepto-card">
+                        <h3><i class="fas fa-star"></i> Anhídridos Importantes</h3>
+                        <div class="contenido-concepto">
+                            <p>Algunos anhídridos son muy comunes en química:</p>
+                            <div class="lista-metales">
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">CO₂</span>
+                                    <span class="nombre-metal">Anhídrido carbónico</span>
+                                    <span class="valencia-metal">C⁺⁴</span>
+                                </div>
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">SO₂</span>
+                                    <span class="nombre-metal">Anhídrido sulfuroso</span>
+                                    <span class="valencia-metal">S⁺⁴</span>
+                                </div>
+                                <div class="metal-item">
+                                    <span class="simbolo-metal">P₂O₅</span>
+                                    <span class="nombre-metal">Anhídrido fosfórico</span>
+                                    <span class="valencia-metal">P⁺⁵</span>
+                                </div>
+                            </div>
+                            <p class="nota-importante">⚠️ Estos compuestos son gases en condiciones normales</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: REGLAS DE NOMENCLATURA -->
+            <section id="reglas-anhidridos" class="seccion-reglas">
+                <h2 class="titulo-seccion"><i class="fas fa-book-open"></i> Reglas de Nomenclatura Paso a Paso</h2>
+                
+                <div class="pasos-nomenclatura">
+                    <!-- PASO 1 -->
+                    <div class="paso">
+                        <div class="numero-paso">1</div>
+                        <div class="contenido-paso">
+                            <h4>Identifica el no metal y su estado de oxidación</h4>
+                            <p>Determina qué no metal está presente y cuál es su estado de oxidación en el compuesto.</p>
+                            <div class="ejemplo-paso">
+                                <span class="ejemplo-texto">Para SO₂: Azufre (S) con estado +4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2 -->
+                    <div class="paso">
+                        <div class="numero-paso">2</div>
+                        <div class="contenido-paso">
+                            <h4>Aplica los prefijos y sufijos correspondientes</h4>
+                            <ul class="lista-sufijos">
+                                <li><strong>Estado menor:</strong> <span class="sufijo-ej">hipo-...-oso</span></li>
+                                <li><strong>Estado siguiente:</strong> <span class="sufijo-ej">-oso</span></li>
+                                <li><strong>Estado siguiente:</strong> <span class="sufijo-ej">-ico</span></li>
+                                <li><strong>Estado mayor:</strong> <span class="sufijo-ej">per-...-ico</span></li>
+                            </ul>
+                            <div class="ejemplo-paso">
+                                <span class="ejemplo-texto">Cl₂O: hipocloroso (+1)<br>Cl₂O₇: perclórico (+7)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3 -->
+                    <div class="paso">
+                        <div class="numero-paso">3</div>
+                        <div class="contenido-paso">
+                            <h4>Construye el nombre completo</h4>
+                            <p>Combina "Anhídrido" + prefijo + raíz del no metal + sufijo.</p>
+                            <div class="ejemplo-paso destacado">
+                                <span class="ejemplo-texto">SO₂ = Anhídrido sulfuroso<br>SO₃ = Anhídrido sulfúrico</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA DE EJEMPLOS COMPLETOS -->
+                <div class="tarjeta tabla-ejemplos">
+                    <h3><i class="fas fa-table"></i> Ejemplos de Anhídridos Comunes</h3>
+                    <div class="tabla-contenido">
+                        <table class="tabla-óxidos">
+                            <thead>
+                                <tr>
+                                    <th>Fórmula</th>
+                                    <th>No Metal</th>
+                                    <th>Estado</th>
+                                    <th>Nombre Tradicional</th>
+                                    <th>Explicación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="formula-td">N₂O</td>
+                                    <td>Nitógeno (N)</td>
+                                    <td>+1</td>
+                                    <td class="nombre-td">Anhídrido hiponitroso</td>
+                                    <td>Estado menor (+1) usa hipo-...-oso</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">NO</td>
+                                    <td>Nitógeno (N)</td>
+                                    <td>+2</td>
+                                    <td class="nombre-td">Anhídrido nitroso</td>
+                                    <td>Estado siguiente (+2) usa -oso</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">N₂O₃</td>
+                                    <td>Nitógeno (N)</td>
+                                    <td>+3</td>
+                                    <td class="nombre-td">Anhídrido nitroso</td>
+                                    <td>Estado +3 también usa -oso</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">N₂O₅</td>
+                                    <td>Nitógeno (N)</td>
+                                    <td>+5</td>
+                                    <td class="nombre-td">Anhídrido nítrico</td>
+                                    <td>Estado mayor (+5) usa -ico</td>
+                                </tr>
+                                <tr>
+                                    <td class="formula-td">CO₂</td>
+                                    <td>Carbono (C)</td>
+                                    <td>+4</td>
+                                    <td class="nombre-td">Anhídrido carbónico</td>
+                                    <td>Carbono con +4 usa -ico</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: JUEGOS INTERACTIVOS DINÁMICOS -->
+            <section id="juegos-anhidridos" class="seccion-practica">
+                <h2 class="titulo-seccion"><i class="fas fa-gamepad"></i> Juegos Interactivos Dinámicos</h2>
+                
+                <!-- PANEL DE CONTROL -->
+                <div class="panel-control">
+                    <div class="estadisticas">
+                        <div class="estadistica">
+                            <span class="valor" id="puntuacion-anhidridos">0</span>
+                            <span class="etiqueta">Puntuación</span>
+                        </div>
+                        <div class="estadistica">
+                            <span class="valor" id="correctas-anhidridos">0</span>
+                            <span class="etiqueta">Correctas</span>
+                        </div>
+                        <div class="estadistica">
+                            <span class="valor" id="intentos-anhidridos">0</span>
+                            <span class="etiqueta">Intentos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="controles-practica">
+                        <button class="btn-control" onclick="reiniciarJuegosAnhidridos()">
+                            <i class="fas fa-redo"></i> Reiniciar
+                        </button>
+                        <button class="btn-control" onclick="mostrarAyudaAnhidridos()">
+                            <i class="fas fa-question-circle"></i> Ayuda
+                        </button>
+                        <button class="btn-control" onclick="verRespuestasAnhidridos()">
+                            <i class="fas fa-eye"></i> Ver Respuestas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- JUEGO 1: CARRERA DE ANHÍDRIDOS -->
+                <div class="tarjeta juego-card">
+                    <h3><i class="fas fa-trophy"></i> Carrera de Anhídridos</h3>
+                    <p class="descripcion-juego">Arrastra cada fórmula a su nombre correcto antes de que termine el tiempo.</p>
+                    
+                    <div class="juego-container">
+                        <div class="tablero-carrera" id="tablero-carrera">
+                            <!-- Las fórmulas y nombres se generarán dinámicamente -->
+                        </div>
+                        
+                        <div class="controles-juego">
+                            <div class="tiempo-restante">
+                                <div class="barra-tiempo">
+                                    <div class="relleno-tiempo" id="barra-tiempo"></div>
+                                </div>
+                                <span id="contador-tiempo">60s</span>
+                            </div>
+                            
+                            <button class="btn-juego" onclick="iniciarCarrera()">
+                                <i class="fas fa-play"></i> Iniciar Carrera
+                            </button>
+                        </div>
+                        
+                        <div class="resultado-carrera" id="resultado-carrera">
+                            <p id="mensaje-carrera">¡Comienza la carrera!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JUEGO 2: MEMORAMA DE ANHÍDRIDOS -->
+                <div class="tarjeta juego-card">
+                    <h3><i class="fas fa-memory"></i> Memorama de Anhídridos</h3>
+                    <p class="descripcion-juego">Encuentra las parejas de fórmulas y nombres correspondientes.</p>
+                    
+                    <div class="juego-container">
+                        <div class="tablero-memorama" id="tablero-memorama">
+                            <!-- Las cartas se generarán dinámicamente -->
+                        </div>
+                        
+                        <div class="controles-juego">
+                            <div class="contador-movimientos">
+                                <span>Movimientos: <strong id="contador-movimientos">0</strong></span>
+                                <span>Parejas: <strong id="contador-parejas">0/8</strong></span>
+                            </div>
+                            
+                            <button class="btn-juego" onclick="iniciarMemorama()">
+                                <i class="fas fa-sync-alt"></i> Nuevo Juego
+                            </button>
+                        </div>
+                        
+                        <div class="resultado-memorama" id="resultado-memorama">
+                            <p id="mensaje-memorama">¡Encuentra todas las parejas!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JUEGO 3: QUIZ DE VELOCIDAD -->
+                <div class="tarjeta juego-card">
+                    <h3><i class="fas fa-bolt"></i> Quiz de Velocidad</h3>
+                    <p class="descripcion-juego">Responde correctamente a las preguntas en el menor tiempo posible.</p>
+                    
+                    <div class="juego-container">
+                        <div class="quiz-container" id="quiz-container">
+                            <div class="pregunta-quiz" id="pregunta-quiz">
+                                <h4 id="texto-pregunta">¿Cuál es el nombre tradicional de SO₃?</h4>
+                                <div class="opciones-quiz" id="opciones-quiz">
+                                    <!-- Las opciones se generarán dinámicamente -->
+                                </div>
+                            </div>
+                            
+                            <div class="contador-rapido">
+                                <div class="puntos-rapidos">
+                                    <span>Puntos: <strong id="puntos-quiz">0</strong></span>
+                                    <span>Tiempo: <strong id="tiempo-quiz">30s</strong></span>
+                                </div>
+                                <div class="progreso-quiz">
+                                    <div class="barra-progreso-quiz" id="barra-progreso-quiz"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="controles-quiz">
+                            <button class="btn-juego" onclick="iniciarQuiz()">
+                                <i class="fas fa-play-circle"></i> Iniciar Quiz
+                            </button>
+                            <button class="btn-juego" onclick="pausarQuiz()" id="btn-pausar">
+                                <i class="fas fa-pause"></i> Pausar
+                            </button>
+                        </div>
+                        
+                        <div class="resultado-quiz" id="resultado-quiz">
+                            <p id="mensaje-quiz">¡Comienza el quiz!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5: GENERADOR DE ANHÍDRIDOS -->
+            <section id="generador-anhidridos" class="seccion-generador">
+                <h2 class="titulo-seccion"><i class="fas fa-magic"></i> Generador de Anhídridos</h2>
+                <p class="descripcion-generador">Selecciona un no metal y su estado de oxidación para generar automáticamente la fórmula y nombre del anhídrido correspondiente.</p>
+                
+                <div class="panel-generador">
+                    <div class="configuracion">
+                        <div class="grupo-seleccion">
+                            <label for="select-no-metal">
+                                <i class="fas fa-atom"></i> Selecciona un no metal:
+                            </label>
+                            <select id="select-no-metal" class="select-custom">
+                                <option value="C">Carbono (C)</option>
+                                <option value="S">Azufre (S)</option>
+                                <option value="N">Nitrógeno (N)</option>
+                                <option value="P">Fósforo (P)</option>
+                                <option value="Cl">Cloro (Cl)</option>
+                                <option value="Br">Bromo (Br)</option>
+                                <option value="I">Yodo (I)</option>
+                                <option value="Si">Silicio (Si)</option>
+                                <option value="B">Boro (B)</option>
+                                <option value="Se">Selenio (Se)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grupo-seleccion">
+                            <label for="select-valencia-anhidrido">
+                                <i class="fas fa-bolt"></i> Estado de oxidación:
+                            </label>
+                            <select id="select-valencia-anhidrido" class="select-custom">
+                                <option value="1">+1</option>
+                                <option value="2">+2</option>
+                                <option value="3">+3</option>
+                                <option value="4">+4</option>
+                                <option value="5">+5</option>
+                                <option value="6">+6</option>
+                                <option value="7">+7</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn-generar" onclick="generarAnhidrido()">
+                            <i class="fas fa-cogs"></i> Generar Anhídrido
+                        </button>
+                        
+                        <button class="btn-ejemplo" onclick="cargarEjemploAnhidrido()">
+                            <i class="fas fa-random"></i> Ejemplo Aleatorio
+                        </button>
+                    </div>
+                    
+                    <div class="resultado-generador" id="resultado-generador-anhidridos">
+                        <div class="encabezado-resultado">
+                            <h3><i class="fas fa-vial"></i> Resultado del Generador</h3>
+                            <button class="btn-copiar" onclick="copiarResultadoAnhidrido()">
+                                <i class="fas fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                        
+                        <div class="contenido-resultado">
+                            <div class="info-elemento">
+                                <div class="simbolo-elemento" id="simbolo-no-metal">C</div>
+                                <div class="datos-elemento">
+                                    <p><strong>No metal seleccionado:</strong> <span id="nombre-no-metal">Carbono</span></p>
+                                    <p><strong>Estado de oxidación:</strong> <span id="valencia-no-metal">+4</span></p>
+                                    <p><strong>Símbolo químico:</strong> <span id="simbolo-quimico-no-metal">C</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="resultados-oxido">
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-calculator"></i> Fórmula Química</h4>
+                                    <div class="valor-resultado" id="formula-anhidrido">CO₂</div>
+                                </div>
+                                
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-tag"></i> Nomenclatura Tradicional</h4>
+                                    <div class="valor-resultado" id="nombre-anhidrido">Anhídrido carbónico</div>
+                                </div>
+                                
+                                <div class="resultado-item">
+                                    <h4><i class="fas fa-info-circle"></i> Explicación</h4>
+                                    <div class="explicacion-resultado" id="explicacion-anhidrido">
+                                        El carbono con estado +4 usa el sufijo -ico.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HISTORIAL -->
+                <div class="historial-generados">
+                    <h3><i class="fas fa-history"></i> Historial de Anhídridos Generados</h3>
+                    <div class="lista-historial" id="lista-historial-anhidridos">
+                        <!-- Los anhídridos generados aparecerán aquí -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6: RESUMEN Y RECURSOS -->
+            <section class="seccion-resumen">
+                <div class="tarjeta resumen-card">
+                    <h2><i class="fas fa-star"></i> Puntos Clave para Recordar</h2>
+                    <div class="lista-claves">
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Los anhídridos son No Metal + Oxígeno</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>El oxígeno siempre tiene valencia -2</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Prefijo <strong>hipo-</strong> y sufijo <strong>-oso</strong> para estado menor</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Sufijo <strong>-oso</strong> para estados bajos</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Sufijo <strong>-ico</strong> para estados altos</p>
+                        </div>
+                        <div class="clave-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p>Prefijo <strong>per-</strong> y sufijo <strong>-ico</strong> para estado mayor</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tarjeta recursos-card">
+                    <h2><i class="fas fa-download"></i> Recursos Adicionales</h2>
+                    <div class="lista-recursos">
+                        <a href="#" class="recurso-link" onclick="descargarPDFAnhidridos()">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Guía en PDF</span>
+                        </a>
+                        <a href="#" class="recurso-link" onclick="imprimirPaginaAnhidridos()">
+                            <i class="fas fa-print"></i>
+                            <span>Imprimir lección</span>
+                        </a>
+                        <button class="recurso-link" onclick="mostrarMasEjemplosAnhidridos()">
+                            <i class="fas fa-list"></i>
+                            <span>Más ejemplos</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE TABLA PERIÓDICA -->
+    <div id="tablaPage" class="page">
+        <div class="container">
+            <button class="btn-volver" onclick="navegarA('homePage')">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio
+            </button>
+            
+            <div class="page-placeholder">
+                <div class="placeholder-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                <h2>Tabla Periódica Interactiva</h2>
+                <p>Esta sección estará disponible próximamente. Aquí encontrarás una tabla periódica completa con información detallada de cada elemento.</p>
+                <div class="placeholder-features">
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <span>Búsqueda de elementos</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Información detallada</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Propiedades físicas y químicas</span>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="navegarA('oxidosPage')">
+                    <i class="fas fa-fire"></i> Explorar Óxidos Básicos mientras tanto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE CALCULADORA DE MASA MOLECULAR -->
+    <div id="calculadoraPage" class="page">
+        <!-- ENCABEZADO PRINCIPAL -->
+        <header class="header-principal">
+            <div class="container">
+                <div class="header-top">
+                    <button class="btn-volver" onclick="navegarA('homePage')">
+                        <i class="fas fa-arrow-left"></i> Volver al Inicio
+                    </button>
+                    <div class="user-actions">
+                        <button class="btn-login-header" onclick="mostrarLogin()">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn-register-header" onclick="mostrarRegister()">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                        <div class="user-profile" id="userProfileCalculadora" style="display: none;">
+                            <div class="user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span id="userNameCalculadora">Usuario</span>
+                            </div>
+                            <div class="user-menu">
+                                <a href="#"><i class="fas fa-user"></i> Mi Perfil</a>
+                                <a href="#"><i class="fas fa-chart-line"></i> Mi Progreso</a>
+                                <a href="#" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="titulo-principal">
+                    <i class="fas fa-calculator"></i> CALCULADORA DE MASA MOLECULAR
+                </h1>
+                <p class="subtitulo">Calcula la masa molecular de cualquier compuesto químico de forma fácil y rápida</p>
+                <div class="indicador">
+                    <span class="nivel">Nivel: Todos</span>
+                    <span class="tiempo">⏱️ Tiempo estimado: 5 min</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENÚ DE NAVEGACIÓN INTERNA -->
+        <nav class="menu-navegacion">
+            <div class="container">
+                <ul>
+                    <li><a href="#calculadora" class="nav-link active" onclick="irASeccion('calculadora')"><i class="fas fa-calculator"></i> Calculadora</a></li>
+                    <li><a href="#instrucciones" class="nav-link" onclick="irASeccion('instrucciones')"><i class="fas fa-book"></i> Instrucciones</a></li>
+                    <li><a href="#ejemplos" class="nav-link" onclick="irASeccion('ejemplos')"><i class="fas fa-list"></i> Ejemplos</a></li>
+                    <li><a href="#historial" class="nav-link" onclick="irASeccion('historial')"><i class="fas fa-history"></i> Historial</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container main-container">
+            <!-- SECCIÓN 1: CALCULADORA -->
+            <section id="calculadora" class="seccion-calculadora">
+                <div class="tarjeta calculadora-card">
+                    <h2><i class="fas fa-calculator"></i> Calculadora de Masa Molecular</h2>
+                    <p class="descripcion-calculadora">Ingresa la fórmula química (ej: H2O, NaCl, C6H12O6) para calcular su masa molecular</p>
+                    
+                    <div class="panel-calculadora">
+                        <div class="grupo-entrada">
+                            <label for="formula-input">
+                                <i class="fas fa-pen"></i> Fórmula Química:
+                            </label>
+                            <div class="entrada-container">
+                                <input type="text" id="formula-input" placeholder="Ej: H2O, CO2, C6H12O6" class="entrada-formula">
+                                <button class="btn-limpiar" onclick="limpiarCalculadora()">
+                                    <i class="fas fa-eraser"></i> Limpiar
+                                </button>
+                            </div>
+                            <div class="ejemplos-rapidos">
+                                <small>Ejemplos rápidos: </small>
+                                <button class="btn-ejemplo-rapido" onclick="insertarEjemplo('H2O')">H₂O</button>
+                                <button class="btn-ejemplo-rapido" onclick="insertarEjemplo('CO2')">CO₂</button>
+                                <button class="btn-ejemplo-rapido" onclick="insertarEjemplo('NaCl')">NaCl</button>
+                                <button class="btn-ejemplo-rapido" onclick="insertarEjemplo('C6H12O6')">C₆H₁₂O₆</button>
+                            </div>
+                        </div>
+                        
+                        <div class="botones-calculadora">
+                            <button class="btn-calcular" onclick="calcularMasaMolecular()">
+                                <i class="fas fa-cogs"></i> Calcular Masa Molecular
+                            </button>
+                            <button class="btn-detalles" onclick="mostrarDetallesCalculo()">
+                                <i class="fas fa-info-circle"></i> Ver Detalles
+                            </button>
+                        </div>
+                        
+                        <div class="resultado-calculadora" id="resultado-calculadora">
+                            <div class="encabezado-resultado">
+                                <h3><i class="fas fa-vial"></i> Resultado del Cálculo</h3>
+                                <button class="btn-copiar" onclick="copiarResultadoMasa()">
+                                    <i class="fas fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                            
+                            <div class="contenido-resultado">
+                                <div class="info-formula">
+                                    <div class="formula-display" id="formula-display">H₂O</div>
+                                    <div class="datos-formula">
+                                        <p><strong>Fórmula ingresada:</strong> <span id="formula-ingresada">H2O</span></p>
+                                        <p><strong>Fórmula formateada:</strong> <span id="formula-formateada">H₂O</span></p>
+                                        <p><strong>Nombre del compuesto:</strong> <span id="nombre-compuesto">Agua</span></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="resultados-masa">
+                                    <div class="resultado-item">
+                                        <h4><i class="fas fa-weight"></i> Masa Molecular</h4>
+                                        <div class="valor-resultado" id="masa-molecular">18.02 g/mol</div>
+                                        <div class="explicacion-masa" id="explicacion-masa">
+                                            <strong>Explicación:</strong> 2×1.008 (H) + 1×16.00 (O) = 18.02 g/mol
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="resultado-item">
+                                        <h4><i class="fas fa-atom"></i> Composición</h4>
+                                        <div class="composicion-elementos" id="composicion-elementos">
+                                            <div class="elemento-composicion">
+                                                <span class="simbolo-elemento">H</span>
+                                                <span class="nombre-elemento">Hidrógeno</span>
+                                                <span class="masa-elemento">2 × 1.008 = 2.016 g/mol</span>
+                                            </div>
+                                            <div class="elemento-composicion">
+                                                <span class="simbolo-elemento">O</span>
+                                                <span class="nombre-elemento">Oxígeno</span>
+                                                <span class="masa-elemento">1 × 16.00 = 16.00 g/mol</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="resultado-item">
+                                        <h4><i class="fas fa-percentage"></i> Porcentaje de Composición</h4>
+                                        <div class="porcentajes" id="porcentajes">
+                                            <div class="porcentaje-item">
+                                                <span class="elemento-porcentaje">H: </span>
+                                                <span class="valor-porcentaje">11.19%</span>
+                                                <div class="barra-porcentaje">
+                                                    <div class="relleno-porcentaje" style="width: 11.19%; background: #3498db;"></div>
+                                                </div>
+                                            </div>
+                                            <div class="porcentaje-item">
+                                                <span class="elemento-porcentaje">O: </span>
+                                                <span class="valor-porcentaje">88.81%</span>
+                                                <div class="barra-porcentaje">
+                                                    <div class="relleno-porcentaje" style="width: 88.81%; background: #e74c3c;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: INSTRUCCIONES -->
+            <section id="instrucciones" class="seccion-instrucciones">
+                <h2 class="titulo-seccion"><i class="fas fa-book"></i> ¿Cómo usar la calculadora?</h2>
+                
+                <div class="pasos-instrucciones">
+                    <div class="paso">
+                        <div class="numero-paso">1</div>
+                        <div class="contenido-paso">
+                            <h4>Escribe la fórmula química</h4>
+                            <p>Ingresa la fórmula del compuesto en el campo de texto. Puedes usar:</p>
+                            <ul class="lista-instrucciones">
+                                <li><strong>Símbolos químicos:</strong> H, O, C, Na, Cl, etc.</li>
+                                <li><strong>Números:</strong> Para indicar subíndices (H2O, CO2)</li>
+                                <li><strong>Paréntesis:</strong> Para grupos (Ca(OH)2, Al2(SO4)3)</li>
+                                <li><strong>Puntos:</strong> Para hidratos (CuSO4·5H2O)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="paso">
+                        <div class="numero-paso">2</div>
+                        <div class="contenido-paso">
+                            <h4>Haz clic en "Calcular"</h4>
+                            <p>La calculadora analizará la fórmula y calculará automáticamente:</p>
+                            <ul class="lista-instrucciones">
+                                <li>Masa molecular total (g/mol)</li>
+                                <li>Composición por elementos</li>
+                                <li>Porcentaje de cada elemento</li>
+                                <li>Fórmula formateada correctamente</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="paso">
+                        <div class="numero-paso">3</div>
+                        <div class="contenido-paso">
+                            <h4>Analiza los resultados</h4>
+                            <p>Revisa la información detallada que incluye:</p>
+                            <ul class="lista-instrucciones">
+                                <li>Explicación paso a paso del cálculo</li>
+                                <li>Gráficos de composición porcentual</li>
+                                <li>Posibilidad de copiar resultados</li>
+                                <li>Historial de cálculos anteriores</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta consejos-card">
+                    <h3><i class="fas fa-lightbulb"></i> Consejos para fórmulas correctas</h3>
+                    <div class="lista-consejos">
+                        <div class="consejo-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p><strong>Usa mayúsculas/minúsculas correctamente:</strong> Na (sodio), no NA</p>
+                        </div>
+                        <div class="consejo-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p><strong>Los números van después del símbolo:</strong> H2O (correcto), 2HO (incorrecto)</p>
+                        </div>
+                        <div class="consejo-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p><strong>Para grupos, usa paréntesis:</strong> Mg(OH)2, no MgOH2</p>
+                        </div>
+                        <div class="consejo-item">
+                            <i class="fas fa-check-circle"></i>
+                            <p><strong>Para hidratos, usa punto medio:</strong> CuSO4·5H2O</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: EJEMPLOS -->
+            <section id="ejemplos" class="seccion-ejemplos">
+                <h2 class="titulo-seccion"><i class="fas fa-list"></i> Ejemplos Comunes</h2>
+                <p class="descripcion-ejemplos">Aquí tienes algunos ejemplos de compuestos comunes para practicar</p>
+                
+                <div class="grid-ejemplos">
+                    <!-- AGUA -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('H2O')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Agua</h3>
+                            <div class="formula-ejemplo">H₂O</div>
+                            <p class="masa-ejemplo">Masa: 18.02 g/mol</p>
+                            <p class="descripcion-ejemplo">Compuesto esencial para la vida</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DIÓXIDO DE CARBONO -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('CO2')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-smog"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Dioxido de Carbono</h3>
+                            <div class="formula-ejemplo">CO₂</div>
+                            <p class="masa-ejemplo">Masa: 44.01 g/mol</p>
+                            <p class="descripcion-ejemplo">Gas de efecto invernadero</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CLORURO DE SODIO -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('NaCl')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-mortar-pestle"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Cloruro de Sodio</h3>
+                            <div class="formula-ejemplo">NaCl</div>
+                            <p class="masa-ejemplo">Masa: 58.44 g/mol</p>
+                            <p class="descripcion-ejemplo">Sal de mesa común</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GLUCOSA -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('C6H12O6')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Glucosa</h3>
+                            <div class="formula-ejemplo">C₆H₁₂O₆</div>
+                            <p class="masa-ejemplo">Masa: 180.16 g/mol</p>
+                            <p class="descripcion-ejemplo">Azúcar simple, fuente de energía</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SULFATO DE COBRE -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('CuSO4·5H2O')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Sulfato de Cobre(II)</h3>
+                            <div class="formula-ejemplo">CuSO₄·5H₂O</div>
+                            <p class="masa-ejemplo">Masa: 249.68 g/mol</p>
+                            <p class="descripcion-ejemplo">Pentahidratado, color azul</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HIDRÓXIDO DE SODIO -->
+                    <div class="ejemplo-card" onclick="insertarEjemplo('NaOH')">
+                        <div class="icono-ejemplo">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="contenido-ejemplo">
+                            <h3>Hidróxido de Sodio</h3>
+                            <div class="formula-ejemplo">NaOH</div>
+                            <p class="masa-ejemplo">Masa: 40.00 g/mol</p>
+                            <p class="descripcion-ejemplo">Base fuerte, sosa cáustica</p>
+                            <button class="btn-usar-ejemplo">
+                                <i class="fas fa-calculator"></i> Usar este ejemplo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4: HISTORIAL -->
+            <section id="historial" class="seccion-historial">
+                <h2 class="titulo-seccion"><i class="fas fa-history"></i> Historial de Cálculos</h2>
+                
+                <div class="panel-historial">
+                    <div class="controles-historial">
+                        <button class="btn-limpiar-historial" onclick="limpiarHistorial()">
+                            <i class="fas fa-trash"></i> Limpiar Historial
+                        </button>
+                        <button class="btn-exportar" onclick="exportarHistorial()">
+                            <i class="fas fa-download"></i> Exportar Historial
+                        </button>
+                    </div>
+                    
+                    <div class="lista-historial-calc" id="lista-historial-calc">
+                        <!-- Los cálculos anteriores aparecerán aquí -->
+                        <div class="mensaje-vacio" id="mensaje-vacio-historial">
+                            <i class="fas fa-history"></i>
+                            <p>Aún no has realizado cálculos</p>
+                            <small>Los cálculos que realices aparecerán aquí</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tarjeta estadisticas-card">
+                    <h3><i class="fas fa-chart-bar"></i> Estadísticas</h3>
+                    <div class="estadisticas-calc">
+                        <div class="estadistica-item">
+                            <div class="valor-estadistica" id="total-calculos">0</div>
+                            <div class="label-estadistica">Cálculos realizados</div>
+                        </div>
+                        <div class="estadistica-item">
+                            <div class="valor-estadistica" id="compuesto-mas-usado">-</div>
+                            <div class="label-estadistica">Compuesto más usado</div>
+                        </div>
+                        <div class="estadistica-item">
+                            <div class="valor-estadistica" id="masa-promedio">0</div>
+                            <div class="label-estadistica">Masa promedio (g/mol)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="brand-footer">
+                        <i class="fas fa-flask"></i>
+                        <div>
+                            <h3>La Molécula Nerd</h3>
+                            <p>La química no muerde</p>
+                        </div>
+                    </div>
+                    <p>Plataforma educativa para el aprendizaje de química interactiva</p>
+                    <p class="copyright">© 2026 - Desarrollado por Josué Bravo y Cristopher Guayasamín para fines educativos</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Herramientas</h4>
+                    <ul>
+                        <li><a href="#" onclick="navegarA('oxidosPage')">Óxidos Básicos</a></li>
+                        <li><a href="#" onclick="navegarA('anhidridosPage')">Anhídridos</a></li>
+                        <li><a href="#" onclick="navegarA('tablaPage')">Tabla Periódica</a></li>
+                        <li><a href="#" onclick="navegarA('calculadoraPage')">Calculadora</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contacto">
+                    <h4>¿Sugerencias?</h4>
+                    <p>Este es un recurso educativo abierto.</p>
+                    <button class="btn-sugerencia" onclick="mostrarFormulario()">
+                        <i class="fas fa-comment"></i> Enviar sugerencia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
